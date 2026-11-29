@@ -55,6 +55,10 @@ if [ -z ${curps} ]; then
 else
   if [ ${a::3} = 'ssh' ]; then
      # Highlight SSH sessions with a special color
+      # Abbreviate long SSH commands: first 3 chars + "..." + last 5 chars
+      if [ ${#curpscmd} -gt 11 ]; then
+          curpscmd="${curpscmd::3}...${curpscmd: -5}"
+      fi
       echo -n "#[fg=red,bold]$curpscmd"
   else
      if [ $a = $b ]; then
