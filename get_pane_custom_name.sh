@@ -39,8 +39,14 @@ if [ $# -ge 5 ]; then
 fi
 
 # Claude Code sets the pane title to its session name: show that instead
+# and prefixes it with a status glyph (star when idle, spinner when busy):
+# color that glyph brown
 if [ "$2" = "claude" ] && [ -n "$6" ]; then
-  echo -n "$6"
+  if [[ "$6" == *" "* ]]; then
+    echo -n "#[fg=brown]${6%% *}#[default] ${6#* }"
+  else
+    echo -n "$6"
+  fi
   exit 0
 fi
 
