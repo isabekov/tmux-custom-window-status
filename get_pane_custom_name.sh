@@ -15,6 +15,7 @@
 # arg3: #{pane_current_path}
 # arg4: number of characters used for abbreviation of directory names
 # arg5: number of characters to abbreviate from the beginning of directory name (condition: arg5 < arg4)
+# arg6: #{pane_title} (optional; shown instead of the command for Claude Code panes)
 
 if [ $# -eq 4 ]; then
    # Length of the abbreviated directory name
@@ -25,7 +26,7 @@ if [ $# -eq 4 ]; then
    nb=$(( ${nf} + $(( (${na} - 3)%2)) ))
 fi
 
-if [ $# -eq 5 ]; then
+if [ $# -ge 5 ]; then
   na=${4}
   if [ ${5} -le $(( ${na}-3 )) ]; then
      # Directory name should be abbreviated to "nf" characters from the beginning
@@ -35,6 +36,12 @@ if [ $# -eq 5 ]; then
      nf=$(( ${na} - 3 ))
      nb=0
   fi
+fi
+
+# Claude Code sets the pane title to its session name: show that instead
+if [ "$2" = "claude" ] && [ -n "$6" ]; then
+  echo -n "$6"
+  exit 0
 fi
 
 # Retrieve full executed command name (with arguments) of the current process in the pane
@@ -57,7 +64,7 @@ else
      # Highlight SSH sessions with a special color
       # Abbreviate long SSH commands: first 3 chars + "..." + last 5 chars
       if [ ${#curpscmd} -gt 11 ]; then
-          curpscmd="${curpscmd::3}...${curpscmd: -5}"
+          curpscmd="${curpscmd::3}...${curpscmd: -7}"
       fi
       echo -n "#[fg=red,bold]$curpscmd"
   else

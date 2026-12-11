@@ -5,7 +5,7 @@ CURRENT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 
 custom_pane_name="#(${CURRENT_DIR}/get_pane_custom_name.sh `\
-                  `\"#{pane_pid}\" \"#{pane_current_command}\" \"#{pane_current_path}\" 20 7)"
+                  `\"#{pane_pid}\" \"#{pane_current_command}\" \"#{pane_current_path}\" 20 7 \"#{pane_title}\")"
 
 placeholder="\#{custom_pane_name}"
 
