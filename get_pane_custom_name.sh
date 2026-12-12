@@ -43,7 +43,10 @@ fi
 # replace that glyph with a brown "Claude:" label
 if [ "$2" = "claude" ] && [ -n "$6" ]; then
   name="$6"
-  [[ "$name" == *" "* ]] && name="${name#* }"
+  # Drop the leading glyph only: a first word with no ASCII characters
+  # (a title set by a hook is the bare session name, which may contain spaces)
+  first="${name%% *}"
+  [[ "$name" == *" "* && "$first" != *[[:ascii:]]* ]] && name="${name#* }"
   echo -n "#[fg=brown]Claude:#[default] ${name}"
   exit 0
 fi
