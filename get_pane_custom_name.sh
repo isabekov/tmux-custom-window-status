@@ -40,13 +40,11 @@ fi
 
 # Claude Code sets the pane title to its session name: show that instead
 # and prefixes it with a status glyph (star when idle, spinner when busy):
-# color that glyph brown
+# replace that glyph with a brown "Claude:" label
 if [ "$2" = "claude" ] && [ -n "$6" ]; then
-  if [[ "$6" == *" "* ]]; then
-    echo -n "#[fg=brown]${6%% *}#[default] ${6#* }"
-  else
-    echo -n "$6"
-  fi
+  name="$6"
+  [[ "$name" == *" "* ]] && name="${name#* }"
+  echo -n "#[fg=brown]Claude:#[default] ${name}"
   exit 0
 fi
 
